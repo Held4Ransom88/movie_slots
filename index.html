@@ -1,0 +1,35 @@
+# 🎰 Movie Night Slot Machine
+
+Can't decide what to watch? Pull the lever.
+
+A single-file web app that picks tonight's movie from a curated pool of ~170 well-regarded films (1975–2025), from stone-cold classics to hidden gems.
+
+## Features
+
+- **Mood filters** — cozy, funny, adventurous, intense
+- **Era filters** — 70s–80s, 90s, 2000s, 2010s+
+- **Gems only** toggle for lesser-known picks
+- **Max runtime slider** so a weeknight doesn't land you a three-hour epic
+- **"Seen it" button** removes a movie and respins — your seen list persists in localStorage
+- **Where to stream** link for every result
+- Respects `prefers-reduced-motion`, keyboard accessible
+
+## Run it
+
+No build step, no dependencies. Open `index.html` in a browser, or host it anywhere static files live.
+
+## Deploy on GitHub Pages
+
+1. Push this repo to GitHub
+2. Repo **Settings → Pages → Source: Deploy from a branch**, pick `main` and `/ (root)`
+3. Your machine goes live at `https://<username>.github.io/movie-slot-machine/`
+
+## Tinkering
+
+All the movies live in one array at the top of the `<script>` block in `index.html`:
+
+```js
+["Title", "Genre", year, "mood", rating, runtimeMinutes, isGem(0|1), "One-line blurb"]
+```
+
+Add rows, delete rows, change moods — the filters and counts adapt automatically.
